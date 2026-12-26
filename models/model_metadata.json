@@ -1,0 +1,227 @@
+{
+  "best_model_name": "Gradient Boosting (Tuned)",
+  "selection_criterion": "5-Fold CV_R2_Mean",
+  "dataset_file": "ViscosityData-All data-withOB.csv",
+  "n_samples_total": 436,
+  "n_unique_composition_groups": 123,
+  "n_train": 348,
+  "n_test": 88,
+  "feature_columns": [
+    "Temperature",
+    "OB",
+    "CaO",
+    "Al2O3",
+    "SiO2",
+    "CaF2",
+    "MgO"
+  ],
+  "target_column": "Viscosity",
+  "target_transform": "natural_log (ln)",
+  "detected_temp_unit": "K",
+  "detected_comp_unit": "mole_or_mass_fraction",
+  "target_stats": {
+    "min": 0.4,
+    "p05": 0.6,
+    "median": 5.55,
+    "p95": 36.1,
+    "max": 81.6
+  },
+  "test_metrics": {
+    "Test_R2": 0.9806,
+    "RMSE": 1.49603,
+    "MAE": 0.66061,
+    "MAPE_%": 6.88
+  },
+  "cv_comparison": {
+    "grouping_rule": "Chemical oxide percentages rounded to 0.1% before grouping to prevent same-composition temperature leakage",
+    "n_unique_composition_groups": 123,
+    "best_model_kfold_5f": {
+      "R2": 0.9812,
+      "RMSE": 1.76319,
+      "MAPE_%": 8.05,
+      "Fold_R2_Mean": 0.9798,
+      "Fold_R2_Std": 0.0076
+    },
+    "best_model_group_kfold_5f": {
+      "R2": 0.9463,
+      "RMSE": 2.9799,
+      "MAPE_%": 14.75,
+      "Fold_R2_Mean": 0.9506,
+      "Fold_R2_Std": 0.0338
+    },
+    "all_models": {
+      "Ridge (Baseline)": {
+        "kfold_5f": {
+          "R2": 0.7886,
+          "RMSE": 5.91052,
+          "MAPE_%": 29.2,
+          "Fold_R2_Mean": 0.8015,
+          "Fold_R2_Std": 0.0481
+        },
+        "group_kfold_5f": {
+          "R2": 0.7865,
+          "RMSE": 5.9404,
+          "MAPE_%": 29.58,
+          "Fold_R2_Mean": 0.7977,
+          "Fold_R2_Std": 0.0603
+        }
+      },
+      "Random Forest": {
+        "kfold_5f": {
+          "R2": 0.9363,
+          "RMSE": 3.2448,
+          "MAPE_%": 14.17,
+          "Fold_R2_Mean": 0.9387,
+          "Fold_R2_Std": 0.0308
+        },
+        "group_kfold_5f": {
+          "R2": 0.9239,
+          "RMSE": 3.54631,
+          "MAPE_%": 18.98,
+          "Fold_R2_Mean": 0.9276,
+          "Fold_R2_Std": 0.0257
+        }
+      },
+      "Extra Trees": {
+        "kfold_5f": {
+          "R2": 0.9703,
+          "RMSE": 2.21495,
+          "MAPE_%": 10.1,
+          "Fold_R2_Mean": 0.9707,
+          "Fold_R2_Std": 0.0143
+        },
+        "group_kfold_5f": {
+          "R2": 0.9688,
+          "RMSE": 2.27107,
+          "MAPE_%": 13.49,
+          "Fold_R2_Mean": 0.9704,
+          "Fold_R2_Std": 0.0105
+        }
+      },
+      "Gradient Boosting": {
+        "kfold_5f": {
+          "R2": 0.977,
+          "RMSE": 1.94892,
+          "MAPE_%": 9.36,
+          "Fold_R2_Mean": 0.9748,
+          "Fold_R2_Std": 0.0098
+        },
+        "group_kfold_5f": {
+          "R2": 0.9444,
+          "RMSE": 3.03034,
+          "MAPE_%": 15.83,
+          "Fold_R2_Mean": 0.9488,
+          "Fold_R2_Std": 0.0361
+        }
+      },
+      "XGBoost": {
+        "kfold_5f": {
+          "R2": 0.9695,
+          "RMSE": 2.24334,
+          "MAPE_%": 9.47,
+          "Fold_R2_Mean": 0.9706,
+          "Fold_R2_Std": 0.0138
+        },
+        "group_kfold_5f": {
+          "R2": 0.9442,
+          "RMSE": 3.03691,
+          "MAPE_%": 15.67,
+          "Fold_R2_Mean": 0.9441,
+          "Fold_R2_Std": 0.0334
+        }
+      },
+      "Gradient Boosting (Tuned)": {
+        "kfold_5f": {
+          "R2": 0.9812,
+          "RMSE": 1.76319,
+          "MAPE_%": 8.05,
+          "Fold_R2_Mean": 0.9798,
+          "Fold_R2_Std": 0.0076
+        },
+        "group_kfold_5f": {
+          "R2": 0.9463,
+          "RMSE": 2.9799,
+          "MAPE_%": 14.75,
+          "Fold_R2_Mean": 0.9506,
+          "Fold_R2_Std": 0.0338
+        }
+      }
+    }
+  },
+  "classical_benchmarks": {
+    "Urbain_1987": {
+      "Test_R2": 0.1057,
+      "RMSE": 10.1532,
+      "MAE": 6.70117,
+      "MAPE_%": 97.0
+    },
+    "Riboud_1981": {
+      "Test_R2": -0.2463,
+      "RMSE": 11.98648,
+      "MAE": 6.48374,
+      "MAPE_%": 57.81
+    }
+  },
+  "uncertainty_quantification": {
+    "method": "OOF Conformal Prediction (Log-Viscosity Space)",
+    "nominal_confidence_%": 90.0,
+    "conformal_q_ln": 0.18295,
+    "multiplicative_low_factor": 0.8328,
+    "multiplicative_high_factor": 1.2008,
+    "empirical_test_coverage_%": 93.18,
+    "mean_interval_width_raw_unit": 3.5928,
+    "mean_relative_width_%": 36.68
+  },
+  "shap_generated": true,
+  "tuned_gb_params": {
+    "regressor__reg__subsample": 0.75,
+    "regressor__reg__n_estimators": 600,
+    "regressor__reg__min_samples_split": 2,
+    "regressor__reg__max_depth": 3,
+    "regressor__reg__learning_rate": 0.05
+  },
+  "domain_bounds": {
+    "Temperature": {
+      "min": 1623.0,
+      "p05": 1623.0,
+      "p95": 1873.0,
+      "max": 1923.0
+    },
+    "OB": {
+      "min": 0.575,
+      "p05": 0.577,
+      "p95": 0.817,
+      "max": 0.903
+    },
+    "CaO": {
+      "min": 0.115,
+      "p05": 0.213,
+      "p95": 0.605,
+      "max": 0.646
+    },
+    "Al2O3": {
+      "min": 0.0,
+      "p05": 0.029,
+      "p95": 0.2708,
+      "max": 0.446
+    },
+    "SiO2": {
+      "min": 0.0,
+      "p05": 0.0,
+      "p95": 0.532,
+      "max": 0.612
+    },
+    "CaF2": {
+      "min": 0.0,
+      "p05": 0.0,
+      "p95": 0.102,
+      "max": 0.65
+    },
+    "MgO": {
+      "min": 0.0,
+      "p05": 0.0,
+      "p95": 0.2345,
+      "max": 0.29
+    }
+  }
+}
