@@ -133,6 +133,25 @@ st.markdown(
         [data-testid="collapsedControl"] {
             display: none !important;
         }
+    /* رفع بریدگی و نصفه‌نمایش‌دادن عکس‌ها و نمودارها در حالت RTL */
+[data-testid="stImage"],
+[data-testid="stImageContainer"],
+[data-testid="stFullScreenFrame"],
+[data-testid="stPyplot"],
+.stPlotlyChart {
+    direction: ltr !important;
+    text-align: center !important;
+    overflow: visible !important;
+}
+
+[data-testid="stImage"] img,
+[data-testid="stImageContainer"] img,
+[data-testid="stFullScreenFrame"] img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
     </style>
     """,
     unsafe_allow_html=True,
