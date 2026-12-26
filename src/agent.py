@@ -62,8 +62,8 @@ class LadleSlagDecisionAgent:
         self._init_llm_client()
 
     def _init_llm_client(self) -> None:
-    self._client = None
-    self.init_warning = None
+        self._client = None
+        self.init_warning = None
 
     def reload_knowledge_base(self) -> dict:
         """بازسازی ایندکس پایگاه دانش پس از افزودن یا حذف فایل‌های PDF/MD/TXT."""
